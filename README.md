@@ -1,5 +1,15 @@
 # ScalpLab
 
+## Portfolio overview
+
+ScalpLab is a Python research and engineering prototype for market-data analysis, historical evaluation, dashboard development and broker integration.
+
+**Engineering focus:** Python · pandas · NumPy · scikit-learn · Streamlit · Plotly · MetaTrader 5 · unit tests.
+
+The project separates broker-specific runtimes, research and dashboard modules, and includes historical cost testing, simulated research workflows and execution safeguards. See the detailed technical documentation below for the actual implementation and limitations.
+
+**Research status:** The initial gold strategy failed historical cost testing. This repository is not evidence of profitability. For portfolio demonstrations, use synthetic data or demo mode only; real-money functionality is not necessary to evaluate the engineering work.
+
 ScalpLab is a local Python gold research app for IC Markets and Exness. The active interface is the Streamlit terminal launched by `src/main/code/dashboard.py`. Choose a broker and DEMO or LIVE in the sidebar, then connect its Windows MetaTrader 5 terminal. DEMO is the default. Both brokers use the signed-in MT5 account for broker quotes, orders, positions, and deal history. LIVE requires a real account; DEMO requires a demo account. Each broker retains its own chart, validation, order, and exit rules. `src/main/code/dashboard_legacy.py` and the `python -m scalp_lab` CLI retain the older Alpaca stock research workflow.
 
 The initial gold strategy failed its historical cost test, so normal validation blocks automatic entries. On IC Markets demo, the Automation center offers a separate acknowledgement to allow unvalidated demo research; Start stays disabled until you grant that consent and the news, account, and instrument gates pass. The consent can be revoked while automation is stopped. This does not establish profitability. Exness real-money automation requires its own validation gates. See [GOLD_RESEARCH.md](GOLD_RESEARCH.md) for IC Markets and [GOLD_RESEARCH_EXNESS.md](GOLD_RESEARCH_EXNESS.md) for Exness.
